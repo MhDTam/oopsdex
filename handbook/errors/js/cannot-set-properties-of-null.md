@@ -14,6 +14,9 @@ links:
 Then the code tried to change something on `null`. The id is wrong, or the script ran
 before the browser had read that part of the page.
 
+If your code has no page, like on a server, a search probably found nothing. Check the
+value before you change it: `if (!user) return`
+
 ## Fix
 1. Compare the id in the script with the id in the HTML, letter by letter. `Total` and
    `total` are different. `querySelector` also needs a `#`: `querySelector("#total")`
