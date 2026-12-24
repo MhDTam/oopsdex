@@ -11,7 +11,7 @@ unsafe:
   - 'user.password = hashlib.sha1(text.encode()).hexdigest()'
 safe:
   - 'password_hash = generate_password_hash(password)'
-  - 'key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)'
+  - 'key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=5)'
   - 'checksum = hashlib.md5(data).hexdigest()'
   - 'name = hashlib.md5(b"password-reset.html", usedforsecurity=False).hexdigest()'
 links:
@@ -36,7 +36,7 @@ huge number of passwords per second, and quickly find the simple ones.
 2. Without a framework, use `hashlib.scrypt` with a new salt for each user:
    ```python
    salt = os.urandom(16)
-   key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
+   key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=5)
    ```
    Save both. To check a login, calculate the key again with the same salt, and compare
    the two keys with `hmac.compare_digest`.
